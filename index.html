@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZTI Distribuidora</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #222;
+    overflow-x: hidden;
+}
+
+/* ENCABEZADO */
+
+header {
+    background: #090909;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand h2 {
+    font-size: clamp(17px, 3vw, 25px);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.brand span {
+    color: #c8a66a;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #c8a66a;
+}
+
+/* PORTADA */
+
+.hero {
+    background: linear-gradient(120deg, #080808, #293440);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: clamp(16px, 2vw, 21px);
+    color: #ddd;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #526477;
+    color: white;
+    border: none;
+    padding: 14px 23px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #35495c;
+    transform: translateY(-2px);
+}
+
+/* SECCIONES */
+
+section {
+    padding: 75px 7%;
+    scroll-margin-top: 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading h2 {
+    font-size: clamp(27px, 4vw, 36px);
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #777;
+    font-size: 16px;
+}
+
+/* PRODUCTOS */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.filters button {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    padding: 11px 18px;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #526477;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 25px;
+}
+
+.product {
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    background: white;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.symbol {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.product h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.product p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.product button {
+    width: 100%;
+}
+
+/* NOSOTROS */
+
+.about {
+    background: #f3f4f6;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.about-content p {
+    color: #555;
+    font-size: 18px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.family {
+    color: #526477;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+/* COTIZACIONES */
+
+.quote {
+    max-width: 750px;
+    margin: auto;
+    padding: 30px;
+    background: #f3f4f6;
+    border-radius: 12px;
+}
+
+.quote h3 {
+    margin-bottom: 18px;
+}
+
+.quote label {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.quote input,
+.quote textarea {
+    width: 100%;
+    padding: 14px;
+    margin-top: 7px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.quote textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.quote form button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-item button {
+    padding: 6px 11px;
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+/* CONTACTO */
+
+.contact {
+    text-align: center;
+    background: white;
+}
+
+.contact p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #090909;
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+footer h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+footer span {
+    color: #c8a66a;
+}
+
+footer p {
+    color: #ccc;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        padding: 18px 12px;
+        gap: 17px;
+    }
+
+    .brand h2 {
+        font-size: 20px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 75px 18px;
+    }
+
+    section {
+        padding: 55px 18px;
+    }
+
+    .quote {
+        padding: 20px 15px;
+    }
+
+    .about-content p {
+        font-size: 16px;
+    }
+
+    .cart-item {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+
+    <div class="brand">
+        <h2>ZTI <span>DISTRIBUIDORA</span></h2>
+    </div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#cotizar">Cotizar</a>
+    </nav>
+
+</header>
+
+<!-- PORTADA -->
+
+<section class="hero" id="inicio">
+
+    <h1>Soluciones para tu empresa</h1>
+
+    <p>Calidad y suministro para tu empresa.</p>
+
+    <a href="#productos" class="btn">
+        Ver catálogo
+    </a>
+
+</section>
+
+<!-- PRODUCTOS -->
+
+<section id="productos">
+
+    <div class="heading">
+        <h2>Nuestros productos</h2>
+        <p>Encuentra los suministros que necesita tu empresa.</p>
+    </div>
+
+    <div class="filters">
+
+        <button class="active"
+        onclick="filterProducts('todos', this)">
+            Todos
+        </button>
+
+        <button onclick="filterProducts('hielo', this)">
+            Hielo
+        </button>
+
+        <button onclick="filterProducts('sillas', this)">
+            Sillas
+        </button>
+
+        <button onclick="filterProducts('limpieza', this)">
+            Limpieza
+        </button>
+
+    </div>
+
+    <div class="products">
+
+        <article class="product" data-category="hielo">
+
+            <div class="symbol">🧊</div>
+
+            <h3>Hielo</h3>
+
+            <p>
+                Suministro de hielo para empresas,
+                negocios y establecimientos.
+            </p>
+
+            <button class="btn"
+            onclick="addProduct('Hielo')">
+                Agregar a cotización
+            </button>
+
+        </article>
+
+        <article class="product" data-category="sillas">
+
+            <div class="symbol">🪑</div>
+
+            <h3>Sillas para oficina</h3>
+
+            <p>
+                Sillas para oficinas y espacios
+                de trabajo empresarial.
+            </p>
+
+            <button class="btn"
+            onclick="addProduct('Sillas para oficina')">
+                Agregar a cotización
+            </button>
+
+        </article>
+
+        <article class="product" data-category="limpieza">
+
+            <div class="symbol">🧹</div>
+
+            <h3>Suministros de limpieza</h3>
+
+            <p>
+                Productos y materiales
+                para limpieza empresarial.
+            </p>
+
+            <button class="btn"
+            onclick="addProduct('Suministros de limpieza')">
+                Agregar a cotización
+            </button>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- NOSOTROS -->
+
+<section class="about" id="nosotros">
+
+    <div class="heading">
+        <h2>¿Quiénes somos?</h2>
+    </div>
+
+    <div class="about-content">
+
+        <p>
+            Somos una distribuidora pequeña pero con mucha
+            hambre de crecer. Somos una familia trabajando
+            y apoyándonos uno al otro.
+        </p>
+
+        <p>
+            ZTI no es solo un emprendimiento,
+            somos la familia Zetina.
+        </p>
+
+        <div class="family">
+            ZTI DISTRIBUIDORA
+        </div>
+
+        <p>
+            Calidad y suministro para tu empresa.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- COTIZACIONES -->
+
+<section id="cotizar">
+
+    <div class="heading">
+
+        <h2>Solicita tu cotización</h2>
+
+        <p>
+            Selecciona tus productos y envíanos tu solicitud.
+        </p>
+
+    </div>
+
+    <div class="quote">
+
+        <h3>Productos seleccionados</h3>
+
+        <div id="cart">
+            <p>Aún no has agregado productos.</p>
+        </div>
+
+        <br>
+
+        <h3>Datos del cliente</h3>
+
+        <form id="quoteForm">
+
+            <label>Nombre *</label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Tu nombre"
+                required
+            >
+
+            <label>Empresa</label>
+
+            <input
+                type="text"
+                id="company"
+                placeholder="Nombre de tu empresa"
+            >
+
+            <label>Teléfono *</label>
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Tu teléfono"
+                required
+            >
+
+            <label>Correo electrónico</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Tu correo electrónico"
+            >
+
+            <label>Detalles de tu solicitud</label>
+
+            <textarea
+                id="comments"
+                placeholder="Cantidades, características o detalles..."
+            ></textarea>
+
+            <button class="btn" type="submit">
+                Enviar cotización por WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section class="contact">
+
+    <div class="heading">
+
+        <h2>Contáctanos</h2>
+
+        <p>
+            Estamos listos para atender las necesidades
+            de tu empresa.
+        </p>
+
+    </div>
+
+    <a
+        href="https://wa.me/526563192345"
+        target="_blank"
+        rel="noopener"
+        class="btn"
+    >
+        Contactar por WhatsApp
+    </a>
+
+</section>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+    <h2>ZTI <span>DISTRIBUIDORA</span></h2>
+
+    <p>Calidad y suministro para tu empresa.</p>
+
+    <p>WhatsApp: +52 656 319 2345</p>
+
+    <p>© 2026 ZTI Distribuidora</p>
+
+    <p>Una empresa de la familia Zetina.</p>
+
+</footer>
+
+<!-- FUNCIONES -->
+
+<script>
+
+const WHATSAPP_NUMBER = "526563192345";
+
+let cart = {};
+
+// AGREGAR PRODUCTOS
+
+function addProduct(product) {
+
+    cart[product] = (cart[product] || 0) + 1;
+
+    renderCart();
+
+    document.getElementById("cotizar").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// CAMBIAR CANTIDADES
+
+function changeQuantity(product, amount) {
+
+    cart[product] += amount;
+
+    if (cart[product] <= 0) {
+        delete cart[product];
+    }
+
+    renderCart();
+
+}
+
+// MOSTRAR CARRITO
+
+function renderCart() {
+
+    const cartElement = document.getElementById("cart");
+
+    const products = Object.entries(cart);
+
+    if (products.length === 0) {
+
+        cartElement.innerHTML =
+        "<p>Aún no has agregado productos.</p>";
+
+        return;
+    }
+
+    cartElement.innerHTML = products.map(([name, quantity]) => `
+
+        <div class="cart-item">
+
+            <span>${name} — ${quantity}</span>
+
+            <span>
+
+                <button type="button"
+                onclick="changeQuantity('${name}', -1)">
+                    −
+                </button>
+
+                <button type="button"
+                onclick="changeQuantity('${name}', 1)">
+                    +
+                </button>
+
+            </span>
+
+        </div>
+
+    `).join("");
+
+}
+
+// FILTRAR PRODUCTOS
+
+function filterProducts(category, button) {
+
+    document.querySelectorAll(".filters button")
+    .forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    document.querySelectorAll(".product")
+    .forEach(product => {
+
+        product.style.display =
+        category === "todos" ||
+        product.dataset.category === category
+        ? "block"
+        : "none";
+
+    });
+
+}
+
+// ENVIAR COTIZACIÓN
+
+document.getElementById("quoteForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (Object.keys(cart).length === 0) {
+
+        alert("Primero agrega un producto a tu cotización.");
+
+        return;
+    }
+
+    const name =
+    document.getElementById("name").value.trim();
+
+    const company =
+    document.getElementById("company").value.trim();
+
+    const phone =
+    document.getElementById("phone").value.trim();
+
+    const email =
+    document.getElementById("email").value.trim();
+
+    const comments =
+    document.getElementById("comments").value.trim();
+
+    let message =
+    "SOLICITUD DE COTIZACIÓN - ZTI DISTRIBUIDORA\n\n";
+
+    message += "Nombre: " + name + "\n";
+
+    message += "Empresa: " +
+    (company || "No indicada") + "\n";
+
+    message += "Teléfono: " + phone + "\n";
+
+    message += "Correo: " +
+    (email || "No indicado") + "\n\n";
+
+    message += "PRODUCTOS SOLICITADOS:\n";
+
+    for (const [product, quantity] of Object.entries(cart)) {
+
+        message += "- " + product + ": " + quantity + "\n";
+
+    }
+
+    message += "\nComentarios: " +
+    (comments || "Ninguno");
+
+    const url =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
+
+    window.location.href = url;
+});
+
+</script>
+
+</body>
+</html>
